@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmacia Victoria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@600&family=Roboto:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+body {
+  font-family: 'Roboto', sans-serif;
+  background: url("k,png.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: rgba(84, 139, 153, 0.85); 
+  color: rgb(255, 253, 253);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(5px); 
+}
+
+header h1 {
+  margin: 0;
+  font-family: 'Merriweather', serif;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: rgba(159, 235, 235, 0.8); 
+  color: #ffffff;
+  transform: scale(1.05);
+}
+nav a {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  padding: 6px 12px;
+  border-radius: 50px; 
+  transition: color 0.3s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(165, 184, 235, 0.4);
+  border-radius: 50px; 
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease, opacity 0.10s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+nav a:hover::after {
+  width: 200%;
+  height: 500%;
+  opacity: 1;
+}
+
+nav a:hover {
+  color: #8f9092;
+}
+
+section {
+  padding: 60px 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 50px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 3px rgb(8, 8, 8);
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  font-family: 'Poppins', sans-serif;
+}
+#servicios h2,
+#productos h2,
+#contacto h2 {
+  color: #fff;
+  text-shadow: 1px 1px 3px #000;
+  text-align: center; 
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 30px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  background-color: #54879e;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #2e4d5a;
+  transform: scale(1.05);
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.card {
+  background: rgba(255,255,255,0.9);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.card img {
+  max-width: 120px;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logo-titulo {
+  display: flex;
+  align-items: center;
+  gap: 15px; 
+}
+
+.logo {
+  width: 71px;  
+  height: 50px;
+  border-radius: 50%; 
+  object-fit: cover; 
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(243, 240, 240, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: rgba(255,255,255,0.95);
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.modal-content form {
+  margin-top: 15px;
+}
+
+.modal-content input, .modal-content textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.modal-content button {
+  width: 100%;
+  padding: 12px;
+  background-color: #91ceeb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+}
+
+.modal-content button:hover {
+  background-color: #54879e;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+  color: #666;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.contact-info div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  color: #000000;
+}
+
+.contact-info i {
+  color: #54879e;
+  font-size: 1.5rem;
+}
+
+#servicios h2,
+#productos h2,
+#contacto h2 {
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 3px rgb(8, 8, 8);
+}
+
+.modal-imagen {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.8);
+}
+
+.modal-contenido-imagen {
+  display: block;
+  margin: 5% auto;
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 10px;
+}
+
+.cerrar-imagen {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10000;
+}
+</style>
+</head>
+<body>
+ <header>
+  <div class="logo-titulo">
+    <img src="logo.png.jpeg" alt="Logo" class="logo">
+    <h1>Farmacia Victoria</h1>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="inicio" class="hero">
+  <h2>Tu salud es nuestra prioridad</h2>
+  <p>Medicamentos, bienestar y atención personalizada en un solo lugar.</p>
+  <button class="btn ver-ubicacion">Ver ubicación</button>
+</section>
+
+<div id="modalImagen" class="modal-imagen">
+  <span class="cerrar-imagen">&times;</span>
+  <img class="modal-contenido-imagen" id="imgModal" alt="Ubicación Farmacia">
+</div>
+<section id="servicios">
+  <h2>Nuestros Servicios</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <h3>Venta de Medicamentos</h3>
+      <p>Medicamentos genéricos y de marca, siempre con asesoría profesional.</p>
+    </div>
+    <div class="card">
+      <h3>Atención Farmacéutica</h3>
+      <p>Consejos sobre el uso seguro y correcto de tus tratamientos.</p>
+    </div>
+    <div class="card">
+      <h3>Productos de Bienestar</h3>
+      <p>Vitaminas, suplementos y artículos de cuidado personal.</p>
+    </div>
+  </div>
+  <p></p>
+  <div class="grid grid-3">
+    <div class="card">
+      <h3>Toma de Presión y Glucos</h3>
+      <p>Monitoreo rápido para el control de tu salud.</p>
+    </div>
+    <div class="card">
+      <h3>Entrega a Domicilio</h3>
+      <p>Recibe tus medicamentos sin salir de casa.</p>
+    </div>
+    <div class="card">
+      <h3>Asesoría en Automedicación Responsable</h3>
+      <p>Orientación para evitar riesgos al usar medicamentos sin receta.</p>
+    </div>
+  </div>
+</section>
+
+<section id="productos">
+  <h2>Catálogo de Productos</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <img src="a.webp" alt="Medicamento">
+      <h3>Amlodipino</h3>
+      <p style="color:#16a34a; font-weight:bold;">$9.00</p>
+      <button class="btn comprar" data-producto="Amlodipino" data-precio="$9.00">Comprar</button>
+    </div>
+    <div class="card">
+      <img src="ap.png" alt="Medicamento">
+      <h3>Apronax</h3>
+      <p style="color:#16a34a; font-weight:bold;">$3.75</p>
+      <button class="btn comprar" data-producto="Apronax" data-precio="$3.75">Comprar</button>
+    </div>
+    <div class="card">
+      <img src="f.png" alt="Medicamento">
+      <h3>Fluconazol</h3>
+      <p style="color:#16a34a; font-weight:bold;">$21.15</p>
+      <button class="btn comprar" data-producto="Fluconazol" data-precio="$21.15">Comprar</button>
+    </div>
+    <div class="card">
+      <img src="v.png" alt="Vitaminas">
+      <h3>Multivitamínico</h3>
+      <p style="color:#16a34a; font-weight:bold;">$8.00</p>
+      <button class="btn comprar" data-producto="Multivitamínico" data-precio="$8.00">Comprar</button>
+    </div>
+    <div class="card">
+      <img src="di.png" alt="Medicamento">
+      <h3>Diclofenaco</h3>
+      <p style="color:#16a34a; font-weight:bold;">$8.50</p>
+      <button class="btn comprar" data-producto="Diclofenaco" data-precio="$8.50">Comprar</button>
+    </div>
+    <div class="card">
+      <img src="dx.png" alt="Medicamento">
+      <h3>Dicloxacilina</h3>
+      <p style="color:#16a34a; font-weight:bold;">$6.45</p>
+      <button class="btn comprar" data-producto="Dicloxacilina" data-precio="$6.45">Comprar</button>
+    </div>
+    <div class="card">
+      <img src="ib.png" alt="Medicamento">
+      <h3>Ibuprofeno</h3>
+      <p style="color:#16a34a; font-weight:bold;">$12.42</p>
+      <button class="btn comprar" data-producto="Ibuprofeno" data-precio="$12.42">Comprar</button>
+    </div>
+    <div class="card">
+      <img src="fina.png" alt="Vitaminas">
+      <h3>Finalín gripe</h3>
+      <p style="color:#16a34a; font-weight:bold;">$7.00</p>
+      <button class="btn comprar" data-producto="Finalín gripe" data-precio="$7.00">Comprar</button>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <h2>Contáctanos</h2>
+  <div class="contact-info">
+    <div><i class="fas fa-phone"></i> +593 99 123 4567</div>
+    <div><i class="fas fa-envelope"></i> farmacia.victoria@gmail.com</div>
+    <div><i class="fab fa-instagram"></i> @farmaciavictoria_ec</div>
+    <div><i class="fab fa-facebook"></i> Farmacia Victoria</div>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" id="cerrar">&times;</span>
+    <h3 id="productoSeleccionado">Producto</h3>
+    <p id="precioSeleccionado"></p>
+    <form>
+      <input type="number" placeholder="Cantidad" min="1" value="1">
+      <input type="text" placeholder="Correo electrónico" required>
+      <input type="text" placeholder="Dirección" required>
+      <input type="tel" placeholder="Teléfono" required>
+      <button type="submit">Confirmar Pedido</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" id="cerrar">&times;</span>
+    <h3 id="productoSeleccionado">Producto</h3>
+    <p id="precioSeleccionado"></p>
+    <form>
+      <input type="number" placeholder="Cantidad" min="1" value="1">
+      <input type="text" placeholder="Correo electrónico" required>
+      <input type="text" placeholder="Dirección" required>
+      <input type="tel" placeholder="Teléfono" required>
+      <button type="submit">Confirmar Pedido</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('modal');
+  const cerrar = document.getElementById('cerrar');
+  const botonesComprar = document.querySelectorAll('.comprar');
+  const productoSeleccionado = document.getElementById('productoSeleccionado');
+  const precioSeleccionado = document.getElementById('precioSeleccionado');
+
+  botonesComprar.forEach(boton => {
+    boton.addEventListener('click', () => {
+      const producto = boton.getAttribute('data-producto');
+      const precio = boton.getAttribute('data-precio');
+      productoSeleccionado.textContent = producto;
+      precioSeleccionado.textContent = "Precio: " + precio;
+      modal.style.display = 'flex';
+    });
+  });
+
+  cerrar.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+
+  const modalImg = document.getElementById('modalImagen');
+  const imgModal = document.getElementById('imgModal');
+  const cerrarImg = document.querySelector('.cerrar-imagen');
+
+  document.querySelector('.ver-ubicacion').addEventListener('click', () => {
+    imgModal.src = 'ubicación.png.jpeg';
+    modalImg.style.display = 'block';
+  });
+
+  cerrarImg.addEventListener('click', () => {
+    modalImg.style.display = 'none';
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target === modalImg) {
+      modalImg.style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>
